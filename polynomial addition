@@ -1,0 +1,91 @@
+class node{
+	int coeff;
+	int expo;
+	node next;
+	node(int coeff,int expo)
+	{
+		this.coeff=coeff;
+		this.expo=expo;
+		this.next=null;
+	}
+}
+class linkedlist {
+	node head;
+	void insertatend(int coeff,int expo)
+	{
+		node nn = new node(coeff,expo);
+		if(head==null)
+		{
+			nn.next=head;
+			head=nn;
+			return;
+		}
+		node temp=head;
+		while(temp.next!=null) {
+			temp=temp.next;
+		}
+		nn.next=temp.next;
+		temp.next=nn;
+		
+	}
+	void display() {
+		node temp=head;
+		while(temp!=null)
+		{
+			System.out.print(temp.coeff+"x^"+temp.expo+" ");
+			temp=temp.next;
+		}
+		System.out.println();
+	}
+}
+public class addpoly {
+	static linkedlist p;
+	static void polyyadd(node p1,node p2)
+	{
+		p=new linkedlist();
+		while(p1!=null&&p2!=null)
+		{
+			if(p1.expo==p2.expo)
+			{
+				p.insertatend(p1.coeff+p2.coeff, p1.expo);
+				p1=p1.next;
+				p2=p2.next;
+			}
+			else if(p1.expo>p2.expo)
+			{
+				p.insertatend(p1.coeff, p1.expo);
+				p1=p1.next;
+			}
+			else if(p1.expo<p2.expo)
+			{
+				p.insertatend(p2.coeff, p2.expo);
+				p2=p2.next;
+			}
+		}
+		while(p1!=null)
+		{
+			p.insertatend(p1.coeff, p1.expo);
+			p1=p1.next;
+		}
+		while(p2!=null)
+		{
+			p.insertatend(p2.coeff, p2.expo);
+			p2=p2.next;
+		}
+	}
+	public static void main(String[] args) {
+		linkedlist p1=new linkedlist();
+		p1.insertatend(4, 2);
+		p1.insertatend(2, 1);
+		p1.insertatend(7, 0);
+		p1.display();
+		linkedlist p2=new linkedlist();
+		p2.insertatend(8, 2);
+		p2.insertatend(3, 1);
+		p2.display();
+		polyyadd(p1.head,p2.head);
+		p.display();
+		
+	}
+
+}
